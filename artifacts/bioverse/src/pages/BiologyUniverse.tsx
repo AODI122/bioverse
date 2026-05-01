@@ -14,6 +14,7 @@ const ZONES = [
   { id: 'evolution', name: 'Evolution', description: 'Journey through the timeline of life.', color: '#aa00ff', href: '/zone/evolution' },
   { id: 'microbiology', name: 'Microbiology', description: 'Enter the invisible world of microbes.', color: '#ff6b35', href: '/zone/microbiology' },
   { id: 'botany', name: 'Botany', description: 'Uncover the secret life of plants.', color: '#7fff00', href: '/zone/botany' },
+  { id: 'human3d', name: 'Human 3D', description: 'Explore the body in interactive 3D.', color: '#ff6b6b', href: '/zone/human3d' },
 ];
 
 export default function BiologyUniverse() {

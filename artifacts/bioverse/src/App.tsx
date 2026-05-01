@@ -13,6 +13,7 @@ import EcosystemZone from "./pages/EcosystemZone";
 import EvolutionZone from "./pages/EvolutionZone";
 import MicrobiologyZone from "./pages/MicrobiologyZone";
 import BotanyZone from "./pages/BotanyZone";
+import HumanBodyZone from "./pages/HumanBodyZone";
 import SearchPage from "./pages/SearchPage";
 import QuizPage from "./pages/QuizPage";
 
@@ -40,6 +41,7 @@ function Router() {
         <Route path="/zone/evolution" component={EvolutionZone} />
         <Route path="/zone/microbiology" component={MicrobiologyZone} />
         <Route path="/zone/botany" component={BotanyZone} />
+        <Route path="/zone/human3d" component={HumanBodyZone} />
         <Route path="/search" component={SearchPage} />
         <Route path="/quiz/:topicId" component={QuizPage} />
         <Route component={NotFound} />
