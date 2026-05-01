@@ -69,7 +69,7 @@ export interface Quiz {
   questions: QuizQuestion[];
 }
 
-export interface SaveScoreBody {
+export interface ScoreSubmission {
   topicId: string;
   playerName: string;
   score: number;

@@ -22,8 +22,8 @@ import type {
   HealthStatus,
   ListTopicsParams,
   Quiz,
-  SaveScoreBody,
   ScoreRecord,
+  ScoreSubmission,
   Topic,
   TopicSummary,
 } from "./api.schemas";
@@ -452,14 +452,14 @@ export const getSaveScoreUrl = () => {
 };
 
 export const saveScore = async (
-  saveScoreBody: SaveScoreBody,
+  scoreSubmission: ScoreSubmission,
   options?: RequestInit,
 ): Promise<ScoreRecord> => {
   return customFetch<ScoreRecord>(getSaveScoreUrl(), {
     ...options,
     method: "POST",
     headers: { "Content-Type": "application/json", ...options?.headers },
-    body: JSON.stringify(saveScoreBody),
+    body: JSON.stringify(scoreSubmission),
   });
 };
 
@@ -470,14 +470,14 @@ export const getSaveScoreMutationOptions = <
   mutation?: UseMutationOptions<
     Awaited<ReturnType<typeof saveScore>>,
     TError,
-    { data: BodyType<SaveScoreBody> },
+    { data: BodyType<ScoreSubmission> },
     TContext
   >;
   request?: SecondParameter<typeof customFetch>;
 }): UseMutationOptions<
   Awaited<ReturnType<typeof saveScore>>,
   TError,
-  { data: BodyType<SaveScoreBody> },
+  { data: BodyType<ScoreSubmission> },
   TContext
 > => {
   const mutationKey = ["saveScore"];
@@ -491,7 +491,7 @@ export const getSaveScoreMutationOptions = <
 
   const mutationFn: MutationFunction<
     Awaited<ReturnType<typeof saveScore>>,
-    { data: BodyType<SaveScoreBody> }
+    { data: BodyType<ScoreSubmission> }
   > = (props) => {
     const { data } = props ?? {};
 
@@ -504,7 +504,7 @@ export const getSaveScoreMutationOptions = <
 export type SaveScoreMutationResult = NonNullable<
   Awaited<ReturnType<typeof saveScore>>
 >;
-export type SaveScoreMutationBody = BodyType<SaveScoreBody>;
+export type SaveScoreMutationBody = BodyType<ScoreSubmission>;
 export type SaveScoreMutationError = ErrorType<unknown>;
 
 /**
@@ -517,14 +517,14 @@ export const useSaveScore = <
   mutation?: UseMutationOptions<
     Awaited<ReturnType<typeof saveScore>>,
     TError,
-    { data: BodyType<SaveScoreBody> },
+    { data: BodyType<ScoreSubmission> },
     TContext
   >;
   request?: SecondParameter<typeof customFetch>;
 }): UseMutationResult<
   Awaited<ReturnType<typeof saveScore>>,
   TError,
-  { data: BodyType<SaveScoreBody> },
+  { data: BodyType<ScoreSubmission> },
   TContext
 > => {
   return useMutation(getSaveScoreMutationOptions(options));
