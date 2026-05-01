@@ -3,13 +3,17 @@ info:
   # Do not change the title, if the title changes, the import paths will be broken
   title: Api
   version: 0.1.0
-  description: API specification
+  description: BioVerse API - Interactive Biology Learning Platform
 servers:
   - url: /api
     description: Base API path
 tags:
   - name: health
     description: Health operations
+  - name: topics
+    description: Biology topic operations
+  - name: quiz
+    description: Quiz operations
 paths:
   /healthz:
     get:
@@ -24,6 +28,140 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/HealthStatus"
+
+  /topics:
+    get:
+      operationId: listTopics
+      tags: [topics]
+      summary: List all biology topics
+      parameters:
+        - name: search
+          in: query
+          required: false
+          schema:
+            type: string
+          description: Search query to filter topics
+        - name: category
+          in: query
+          required: false
+          schema:
+            type: string
+          description: Filter by category
+      responses:
+        "200":
+          description: List of topics
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/TopicSummary"
+
+  /topics/{id}:
+    get:
+      operationId: getTopic
+      tags: [topics]
+      summary: Get a single topic with full details
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Topic details
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Topic"
+        "404":
+          description: Topic not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+
+  /topics/categories:
+    get:
+      operationId: listCategories
+      tags: [topics]
+      summary: List all topic categories
+      responses:
+        "200":
+          description: List of categories
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Category"
+
+  /quiz/{topicId}:
+    get:
+      operationId: getQuiz
+      tags: [quiz]
+      summary: Get quiz questions for a topic
+      parameters:
+        - name: topicId
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Quiz questions
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Quiz"
+        "404":
+          description: Quiz not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+
+  /quiz/scores:
+    post:
+      operationId: saveScore
+      tags: [quiz]
+      summary: Save a quiz score
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/SaveScoreBody"
+      responses:
+        "201":
+          description: Score saved
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ScoreRecord"
+
+  /quiz/scores/{topicId}:
+    get:
+      operationId: getScores
+      tags: [quiz]
+      summary: Get top scores for a topic
+      parameters:
+        - name: topicId
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Scores list
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/ScoreRecord"
+
 components:
   schemas:
     HealthStatus:
@@ -34,3 +172,201 @@ components:
       required:
         - status
 
+    Error:
+      type: object
+      properties:
+        message:
+          type: string
+      required:
+        - message
+
+    TopicSummary:
+      type: object
+      properties:
+        id:
+          type: string
+        slug:
+          type: string
+        title:
+          type: string
+        category:
+          type: string
+        description:
+          type: string
+        imageUrl:
+          type: string
+        keyFacts:
+          type: array
+          items:
+            type: string
+        diagramParts:
+          type: integer
+          description: Number of clickable parts in the diagram
+      required:
+        - id
+        - slug
+        - title
+        - category
+        - description
+        - imageUrl
+        - keyFacts
+        - diagramParts
+
+    DiagramPart:
+      type: object
+      properties:
+        id:
+          type: string
+        label:
+          type: string
+        description:
+          type: string
+        x:
+          type: number
+          description: X position percentage (0-100)
+        y:
+          type: number
+          description: Y position percentage (0-100)
+        color:
+          type: string
+      required:
+        - id
+        - label
+        - description
+        - x
+        - y
+        - color
+
+    Topic:
+      type: object
+      properties:
+        id:
+          type: string
+        slug:
+          type: string
+        title:
+          type: string
+        category:
+          type: string
+        description:
+          type: string
+        fullContent:
+          type: string
+        imageUrl:
+          type: string
+        keyFacts:
+          type: array
+          items:
+            type: string
+        diagramParts:
+          type: array
+          items:
+            $ref: "#/components/schemas/DiagramPart"
+      required:
+        - id
+        - slug
+        - title
+        - category
+        - description
+        - fullContent
+        - imageUrl
+        - keyFacts
+        - diagramParts
+
+    Category:
+      type: object
+      properties:
+        id:
+          type: string
+        name:
+          type: string
+        topicCount:
+          type: integer
+        color:
+          type: string
+      required:
+        - id
+        - name
+        - topicCount
+        - color
+
+    QuizQuestion:
+      type: object
+      properties:
+        id:
+          type: string
+        question:
+          type: string
+        options:
+          type: array
+          items:
+            type: string
+        correctIndex:
+          type: integer
+        explanation:
+          type: string
+      required:
+        - id
+        - question
+        - options
+        - correctIndex
+        - explanation
+
+    Quiz:
+      type: object
+      properties:
+        topicId:
+          type: string
+        topicTitle:
+          type: string
+        questions:
+          type: array
+          items:
+            $ref: "#/components/schemas/QuizQuestion"
+      required:
+        - topicId
+        - topicTitle
+        - questions
+
+    SaveScoreBody:
+      type: object
+      properties:
+        topicId:
+          type: string
+        playerName:
+          type: string
+        score:
+          type: integer
+        totalQuestions:
+          type: integer
+      required:
+        - topicId
+        - playerName
+        - score
+        - totalQuestions
+
+    ScoreRecord:
+      type: object
+      properties:
+        id:
+          type: string
+        topicId:
+          type: string
+        playerName:
+          type: string
+        score:
+          type: integer
+        totalQuestions:
+          type: integer
+        percentage:
+          type: number
+        createdAt:
+          type: string
+      required:
+        - id
+        - topicId
+        - playerName
+        - score
+        - totalQuestions
+        - percentage
+        - createdAt
