@@ -6,7 +6,7 @@
  * OpenAPI spec version: 0.1.0
  */
 
-export interface SaveScoreBody {
+export interface ScoreSubmission {
   topicId: string;
   playerName: string;
   score: number;

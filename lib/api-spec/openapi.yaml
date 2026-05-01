@@ -132,7 +132,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/SaveScoreBody"
+              $ref: "#/components/schemas/ScoreSubmission"
       responses:
         "201":
           description: Score saved
@@ -328,7 +328,7 @@ components:
         - topicTitle
         - questions
 
-    SaveScoreBody:
+    ScoreSubmission:
       type: object
       properties:
         topicId:

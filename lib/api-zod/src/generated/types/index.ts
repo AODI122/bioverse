@@ -13,7 +13,7 @@ export * from "./healthStatus";
 export * from "./listTopicsParams";
 export * from "./quiz";
 export * from "./quizQuestion";
-export * from "./saveScoreBody";
 export * from "./scoreRecord";
+export * from "./scoreSubmission";
 export * from "./topic";
 export * from "./topicSummary";
